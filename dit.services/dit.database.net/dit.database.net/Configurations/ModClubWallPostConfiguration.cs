@@ -51,7 +51,7 @@ public class ModClubWallPostConfiguration : IEntityTypeConfiguration<ModClubWall
             .HasColumnType("int(11) unsigned")
             .HasColumnName("user_id");
 
-        builder.HasOne(d => d.Agegroup).WithMany(p => p.ModClubWallposts)
+        builder.HasOne(d => d.Agegroup).WithMany(p => p.WallPostsByAgeGroup)
             .HasForeignKey(d => d.AgegroupId)
             .OnDelete(DeleteBehavior.SetNull)
             .HasConstraintName("mod_club_wallpost_ibfk_3");
@@ -69,7 +69,7 @@ public class ModClubWallPostConfiguration : IEntityTypeConfiguration<ModClubWall
                 {
                     j.HasKey("WallpostId", "AgegroupId").HasName("PRIMARY");
                     j.ToTable("mod_club_wallpost_agegroup");
-                    j.HasIndex(new[] { "AgegroupId" }, "agegroup_id");
+                    j.HasIndex(new[] { "AgegroupId" }, "agegroup_id1");
                     j.IndexerProperty<uint>("WallpostId")
                         .HasColumnType("int(11) unsigned")
                         .HasColumnName("wallpost_id");

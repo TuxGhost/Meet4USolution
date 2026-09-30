@@ -17,7 +17,7 @@ public class ModSimpleimageImageConfiguration : IEntityTypeConfiguration<ModSimp
 
         builder.ToTable("mod_simpleimage_image");
 
-        builder.HasIndex(e => e.ModuleId, "module_id");
+        builder.HasIndex(e => e.ModuleId, "ix_msic_module_id");
 
         builder.Property(e => e.ImageId)
             .HasColumnType("int(11)")

@@ -19,7 +19,7 @@ public class StatisticConfiguration : IEntityTypeConfiguration<Statistic>
 
         builder.HasIndex(e => e.Browser, "browser");
 
-        builder.HasIndex(e => e.Country, "country");
+        builder.HasIndex(e => e.Country, "ix_s_country");
 
         builder.HasIndex(e => e.Os, "os");
 

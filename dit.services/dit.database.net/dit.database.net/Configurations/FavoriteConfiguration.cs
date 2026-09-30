@@ -20,7 +20,7 @@ public class FavoriteConfiguration : IEntityTypeConfiguration<Favorite>
         builder.HasIndex(e => e.AccessType, "access_type");
 
         builder.Property(e => e.Id)
-            .HasColumnType("int(11) unsigned")
+            //.HasColumnType("int(11) unsigned")
             .HasColumnName("id");
         builder.Property(e => e.AccessCheck)
             .HasMaxLength(10)
@@ -40,7 +40,7 @@ public class FavoriteConfiguration : IEntityTypeConfiguration<Favorite>
             .HasMaxLength(255)
             .HasColumnName("link");
         builder.Property(e => e.Order)
-            .HasColumnType("tinyint(3) unsigned")
+            //.HasColumnType("tinyint(3) unsigned")
             .HasColumnName("order");
     }
 }

@@ -17,7 +17,7 @@ public class ModClubAgegroupConfiguration : IEntityTypeConfiguration<ModClubAgeg
 
         builder.ToTable("mod_club_agegroup");
 
-        builder.HasIndex(e => new { e.AgeFrom, e.AgeTo }, "age_from");
+        builder.HasIndex(e => new { e.AgeFrom, e.AgeTo }, "age_from");       
 
         builder.Property(e => e.Id)
             .HasColumnType("int(11) unsigned")

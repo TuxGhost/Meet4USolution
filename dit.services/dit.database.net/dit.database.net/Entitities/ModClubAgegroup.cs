@@ -29,7 +29,7 @@ public partial class ModClubAgegroup
 
     public int ProfileId { get; set; }
 
-    public virtual ICollection<ModClubWallpost> ModClubWallposts { get; set; } = new List<ModClubWallpost>();
+    public virtual ICollection<ModClubWallpost> WallPostsByAgeGroup { get; set; } = new List<ModClubWallpost>();
 
     public virtual ICollection<ModClubEvent> Events { get; set; } = new List<ModClubEvent>();
 

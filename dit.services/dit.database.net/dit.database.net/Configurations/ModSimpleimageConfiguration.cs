@@ -17,7 +17,7 @@ public class ModSimpleimageConfiguration : IEntityTypeConfiguration<ModSimpleima
 
         builder.ToTable("mod_simpleimage");
 
-        builder.HasIndex(e => e.Moduleid, "moduleid");
+        builder.HasIndex(e => e.Moduleid, "ix_moduleid");
 
         builder.Property(e => e.Id)
             .HasColumnType("int(10) unsigned")

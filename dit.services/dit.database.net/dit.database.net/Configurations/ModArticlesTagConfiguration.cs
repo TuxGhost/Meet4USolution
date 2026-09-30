@@ -19,7 +19,7 @@ public class ModArticlesTagConfiguration : IEntityTypeConfiguration<ModArticlesT
 
         builder.HasIndex(e => e.ArticlesId, "articles_id");
 
-        builder.HasIndex(e => new { e.Language, e.Tag }, "language").IsUnique();
+        builder.HasIndex(e => new { e.Language, e.Tag }, "ix_atc_language").IsUnique();
 
         builder.Property(e => e.TagId)
             .HasColumnType("int(11)")

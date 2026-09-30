@@ -17,7 +17,7 @@ public class ModClubUserOldConfiguration : IEntityTypeConfiguration<ModClubUserO
 
         builder.ToTable("mod_club_user_old");
 
-        builder.HasIndex(e => e.Country, "country");
+        builder.HasIndex(e => e.Country, "ix_mcuo_country");
 
         builder.HasIndex(e => new { e.Id, e.Username }, "id");
 

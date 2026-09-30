@@ -17,7 +17,7 @@ public class SocialResponseConfiguration : IEntityTypeConfiguration<SocialRespon
 
         builder.ToTable("social_response");
 
-        builder.HasIndex(e => new { e.Module, e.Network }, "module");
+        builder.HasIndex(e => new { e.Module, e.Network }, "ix_module");
 
         builder.Property(e => e.Id)
             .HasColumnType("bigint(20) unsigned")

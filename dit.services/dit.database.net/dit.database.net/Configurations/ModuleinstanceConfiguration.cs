@@ -17,7 +17,7 @@ public class ModuleinstanceConfiguration : IEntityTypeConfiguration<Moduleinstan
 
         builder.ToTable("moduleinstance");
 
-        builder.HasIndex(e => e.Moduleid, "moduleid");
+        builder.HasIndex(e => e.Moduleid, "ix_mc_moduleid");
 
         builder.Property(e => e.Id)
             .HasColumnType("int(11)")

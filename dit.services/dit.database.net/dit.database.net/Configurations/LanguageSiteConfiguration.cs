@@ -17,7 +17,7 @@ public class LanguageSiteConfiguration : IEntityTypeConfiguration<LanguageSite>
 
         builder.ToTable("language_site");
 
-        builder.HasIndex(e => e.Website, "website");
+        builder.HasIndex(e => e.Website, "ix_website");
 
         builder.Property(e => e.Code)
             .HasDefaultValueSql("''''''")

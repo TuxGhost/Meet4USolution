@@ -19,7 +19,7 @@ public class SitemapobjectRightConfiguration : IEntityTypeConfiguration<Sitemapo
 
         builder.HasIndex(e => e.Groupid, "groupid");
 
-        builder.HasIndex(e => e.SitemapId, "sitemapId");
+        builder.HasIndex(e => e.SitemapId, "ix_sitemapId");
 
         builder.Property(e => e.Id)
             .HasColumnType("int(11)")

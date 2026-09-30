@@ -17,7 +17,7 @@ public class PageviewConfiguration : IEntityTypeConfiguration<Pageview>
 
         builder.ToTable("pageviews");
 
-        builder.HasIndex(e => e.Page, "page");
+        builder.HasIndex(e => e.Page, "pageview");
 
         builder.HasIndex(e => e.Siteid, "siteid");
 
