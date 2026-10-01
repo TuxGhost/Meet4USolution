@@ -35,7 +35,7 @@
                 <label asp-for="EventStart">Start</label>
             </div>
             <div class="col col-md-6 mb-3">
-                <input id="EventStart" type="datetime" asp-for="@Model.EventStart" value="@Model.EventStart" />   
+                <input id="EventStart" type="datetime-local" asp-for="@Model.EventStart"  />   
                 <input id="EventRepeat" type="text" asp-for="@Model.EventRepeat" value="@Model.EventRepeat" readonly hidden/>
             </div>
         </div>
@@ -44,7 +44,7 @@
                 <label asp-for="EventTill">Einde</label>
             </div>
             <div class="col col-md-6 mb-3">
-                <input id="AttentTill "type="datetime" asp-for="@Model.EventTill" value="@Model.EventTill" />
+                <input id="AttentTill "type="datetime-local" asp-for="@Model.EventTill" />
             </div>
         </div>
         <div class="row">

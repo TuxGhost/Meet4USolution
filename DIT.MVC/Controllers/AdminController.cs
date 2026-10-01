@@ -1,4 +1,5 @@
-﻿using DIT.MVC.Areas.Identity.Models;
+﻿using dit.database.net.Entitities;
+using DIT.MVC.Areas.Identity.Models;
 using DIT.MVC.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -120,5 +121,9 @@ public class AdminController : Controller
             await context.SaveChangesAsync();
         }
         return Redirect($"/admin/account/{id}");            
+    }
+    public async Task<IActionResult> System()
+    {
+        return View();
     }
 }
