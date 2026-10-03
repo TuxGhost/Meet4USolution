@@ -10,7 +10,7 @@
         let lijst = fetch('/api/leden')
             .then(response => response.json())
             //.then(result => console.log(result))
-            .then(data => {
+            .then(data => {                
                 var table = $('#lijst').DataTable({
                     'data': data,
                     'columns': [
@@ -33,6 +33,7 @@
                     var selectedData = table.row(this).data();
                     console.log(`selected ${selectedData}`);
                     window.location.href = `/club/lid/${selectedData.id}`;
+                   
                 });
             })
             .catch(error => console.log('error', error));
