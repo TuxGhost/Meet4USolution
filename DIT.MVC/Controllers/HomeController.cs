@@ -1,5 +1,6 @@
 ﻿using dit.database.net;
 using DIT.MVC.Models;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -29,7 +30,9 @@ namespace DIT.MVC.Controllers
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            Exception? exception = HttpContext.Features.Get<IExceptionHandlerPathFeature>()?.Error;
+            string? path = HttpContext.Features.Get<IExceptionHandlerPathFeature>()?.Path;
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier, Exception = exception, Path = path });
         }
     }
 }

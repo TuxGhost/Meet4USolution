@@ -9,7 +9,7 @@ using DIT.MVC.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("ApplicationDbContextConnection") ?? throw new InvalidOperationException("Connection string 'ApplicationDbContextConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("ApplicationDbContextConnection") ?? null; // throw new InvalidOperationException("Connection string 'ApplicationDbContextConnection' not found.");
 var emailEnabledString = builder.Configuration.GetValue<string>("emailenabled") ?? throw new InvalidOperationException("EmailEnabled setting not found.");
 var connectionStringDIT = builder.Configuration.GetConnectionString("DITConnection") ?? throw new InvalidOperationException("Connection string 'ApplicationDbContextConnection' not found.");
 builder.Services.AddLogging(logger => {
@@ -38,8 +38,11 @@ var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
+{    
+    app.UseExceptionHandler(new ExceptionHandlerOptions
+    {
+        ExceptionHandlingPath = "/Home/Error",         
+    });
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
