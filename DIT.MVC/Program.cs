@@ -10,18 +10,24 @@ using DIT.MVC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("ApplicationDbContextConnection") ?? null; // throw new InvalidOperationException("Connection string 'ApplicationDbContextConnection' not found.");
-var emailEnabledString = builder.Configuration.GetValue<string>("emailenabled") ?? throw new InvalidOperationException("EmailEnabled setting not found.");
-var connectionStringDIT = builder.Configuration.GetConnectionString("DITConnection") ?? throw new InvalidOperationException("Connection string 'ApplicationDbContextConnection' not found.");
+var emailEnabledString = builder.Configuration.GetValue<string>("emailenabled") ?? null; // throw new InvalidOperationException("EmailEnabled setting not found.");
+var connectionStringDIT = builder.Configuration.GetConnectionString("DITConnection") ?? null; // throw new InvalidOperationException("Connection string 'ApplicationDbContextConnection' not found.");
 builder.Services.AddLogging(logger => {
     logger.AddConsole();
 });
 builder.Services.AddSingleton<IConfiguration>(builder.Configuration);
 if(emailEnabledString != null && emailEnabledString == "true")
     builder.Services.AddTransient<IEmailSender, EmailSenderService>();
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseMySQL(connectionString));
-builder.Services.AddDbContext<dit.database.net.DitDbContext>(options =>
-    options.UseMySQL(connectionStringDIT));
+if(connectionString != null)
+{
+    builder.Services.AddDbContext<ApplicationDbContext>(options =>
+        options.UseMySQL(connectionString));
+}
+if(connectionStringDIT != null)
+{
+    builder.Services.AddDbContext<dit.database.net.DitDbContext>(options =>
+        options.UseMySQL(connectionStringDIT));
+}
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 builder.Services.AddTransient<IClubService, Club>();
 builder.Services.AddRazorComponents();

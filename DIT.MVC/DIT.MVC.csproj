@@ -58,8 +58,7 @@
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
     <!--PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" /-->
     <PackageReference Include="Microsoft.Web.LibraryManager.Build" Version="3.0.114" />
-    <!--PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.1" -->
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.0" />
+    <!--PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.1" -->    
     <PackageReference Include="Microsoft.Identity.Client" Version="4.93.0" />
   </ItemGroup>
   <ItemGroup>
