@@ -121,11 +121,11 @@
             }
         </select>
         <input type="hidden" id="roleid" name="roleid" />
-        <input type="submit" onclick="setSelectedRole()" value="Add" />
+        <input type="submit" onclick="setSelectedRole()" value="Add" class="btn btn-primary"/>
     </form>
     <form asp-action="RemoveAccount" method="post">
         <input type="hidden" value="@Model.User.Id" id="id" name="id" />
-        <input type="submit" value="Remove account" />
+        <input type="submit" value="Remove account" class="btn btn-primary" />
     </form>
     <button class="btn btn-outline-primary mt-5 " onclick="history.back();">Vorige pagina</button>
 </div>

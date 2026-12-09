@@ -4,25 +4,27 @@
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
 
-<div class="row">
-    @foreach(var dag in Model.WeekDays)
-        {        
-            <div class="col day @(dag.Datum.Date == DateTime.Now.Date? "today" : "")">
-                    @dag.Name 
-                    <p>@dag.Datum.ToShortDateString()</p>                
-            </div>                    
-        }
-</div> 
-<div class="row">
-    @foreach(var dag in Model.WeekDays)
-        {        
-            <div class="col day @(dag.Datum.Date == DateTime.Now.Date? "today" : "")">                
-                    @if(signinmanager.IsSignedIn(User))
-                    {
-                        <p>@dag.Content</p>
-                    }
-            </div>        
-        }
+<div class="container">
+    <div class="row">
+        @foreach(var dag in Model.WeekDays)
+            {        
+                <div class="col day @(dag.Datum.Date == DateTime.Now.Date? "today" : "")">
+                        @dag.Name 
+                        <p>@dag.Datum.ToShortDateString()</p>                
+                </div>                    
+            }
+    </div> 
+    <div class="row" >
+        @foreach(var dag in Model.WeekDays)
+            {        
+            <div class="col day @(dag.Datum.Date == DateTime.Now.Date ? "today" : "")" style="height: 100px">
+                        @if(signinmanager.IsSignedIn(User))
+                        {
+                            <p>@dag.Content</p>
+                        }
+                </div>        
+            }
+    </div>
 </div>
 @{
 }

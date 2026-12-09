@@ -10,8 +10,8 @@
         var table = $('#lijst').DataTable({ "paging": true, "pageLength": 10 });
     });
 </script>
-<a asp-action="roles">Rollen</a>
-<a asp-action="system">Systeem</a>
+<partial name="_NavigationPartial" ></partial>
+
 <table id="lijst" class="table table-striped" width="100%">
     <thead>
         <tr>
