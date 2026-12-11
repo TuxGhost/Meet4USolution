@@ -11,6 +11,7 @@ namespace DIT.MVC.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly IClubService club;
         private CalendarModel _calendar = new CalendarModel();
+        
         public HomeController(ILogger<HomeController> logger, IClubService club)
         {
             _logger = logger;

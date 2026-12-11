@@ -365,3 +365,6 @@ FodyWeavers.xsd
 /DIT.MVC/appsettings.json
 dist
 appsettings.Development.json
+/DIT.MVC/appsettings.Development.net10.json
+/data
+/DIT.MVC/appsettings.Development.net11.json
