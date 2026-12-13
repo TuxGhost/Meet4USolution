@@ -5,7 +5,7 @@ using dit.database.net.Configurations;
 using dit.database.net.Configurations.SqLite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using MySql.EntityFrameworkCore.Extensions;
+//using MySql.EntityFrameworkCore.Extensions;
 
 
 namespace dit.database.net;
@@ -392,7 +392,7 @@ public partial class DitDbContext : DbContext
         IEntityTypeConfiguration<SocialResponse>? cfSocialResponse;
         IEntityTypeConfiguration<Special>? cfSpecial;
         IEntityTypeConfiguration<Statistic>? cfStatistic;
-        IEntityTypeConfiguration<User>? cfUser;
+        IEntityTypeConfiguration<User>? cfUser = null;
         IEntityTypeConfiguration<UserOep>? cfUserOep;
         IEntityTypeConfiguration<Usergroup>? cfUsergroup;
         IEntityTypeConfiguration<UsergroupUser>? cfUsergroupuser;
@@ -519,7 +519,8 @@ public partial class DitDbContext : DbContext
                 cfSocialResponse = new SocialResponseSqConfiguration();
                 cfSpecial = new SpecialSqConfiguration();
                 cfStatistic = new StatisticSqConfiguration();
-                cfUser = new UserSqConfiguration();
+                //cfUser = new UserSqConfiguration(); // configured within appDbContext => identity
+                cfUser = null!;
                 cfUserOep = new UserOepSqConfiguration();
                 cfUsergroup = new UsergroupSqConfiguration();
                 cfUsergroupuser = new UsergroupUserSqConfiguration();
@@ -643,7 +644,9 @@ public partial class DitDbContext : DbContext
                 cfSocialResponse = new SocialResponseConfiguration();
                 cfSpecial = new SpecialConfiguration();
                 cfStatistic = new StatisticConfiguration();
+#if NET8_0
                 cfUser = new UserConfiguration();
+#endif
                 cfUserOep = new UserOepConfiguration();
                 cfUsergroup = new UsergroupConfiguration();
                 cfUsergroupuser = new UsergroupUserConfiguration();
@@ -769,7 +772,11 @@ public partial class DitDbContext : DbContext
         modelBuilder.ApplyConfiguration(cfSocialResponse);
         modelBuilder.ApplyConfiguration(cfSpecial);
         modelBuilder.ApplyConfiguration(cfStatistic);
-        modelBuilder.ApplyConfiguration(cfUser);
+        if(cfUser != null)
+        {
+            modelBuilder.ApplyConfiguration(cfUser);
+        }
+        
         modelBuilder.ApplyConfiguration(cfUserOep);
         modelBuilder.ApplyConfiguration(cfUsergroup);
         modelBuilder.ApplyConfiguration(cfUsergroupuser);

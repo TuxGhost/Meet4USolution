@@ -13,15 +13,16 @@ public class UserOepSqConfiguration : IEntityTypeConfiguration<UserOep>
 {
     public void Configure(EntityTypeBuilder<UserOep> builder)
     {
+        const string tableName = "user_oeps";
         builder.HasKey(e => e.Id).HasName("PRIMARY");
 
-        builder.ToTable("user_oeps");
+        builder.ToTable(tableName);
 
-        builder.HasIndex(e => e.Email, "email").IsUnique();
+        builder.HasIndex(e => e.Email, $"{tableName}_email").IsUnique();
 
-        builder.HasIndex(e => e.Status, "status");
+        builder.HasIndex(e => e.Status, $"{tableName}_status");
 
-        builder.HasIndex(e => new { e.System, e.Super }, "system");
+        builder.HasIndex(e => new { e.System, e.Super }, $"{tableName}_system");
 
         builder.Property(e => e.Id)
             //.HasColumnType("int(11) unsigned")

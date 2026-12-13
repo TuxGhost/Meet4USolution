@@ -13,7 +13,9 @@ public class ModCommunityGroupSqConfiguration : IEntityTypeConfiguration<ModComm
 {
     public void Configure(EntityTypeBuilder<ModCommunityGroup> builder)
     {
+#if NET8_0
         builder.HasKey(e => new { e.Id, e.ViewId }).HasName("PRIMARY");
+#endif
 
         builder.ToTable("mod_community_group");
 

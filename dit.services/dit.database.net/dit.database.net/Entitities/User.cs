@@ -1,13 +1,24 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
+#if NET10_0_OR_GREATER
+using Microsoft.AspNetCore.Identity;
+#endif
 
 namespace dit.database.net.Entitities;
 
+#if NET8_0 
 public partial class User
+#endif
+#if NET10_0_OR_GREATER
+public partial class User : IdentityUser<uint>
+#endif
 {
+#if NET8_0 
     public uint Id { get; set; }
 
     public string Email { get; set; } = null!;
+#endif
 
     public string Name { get; set; } = null!;
 

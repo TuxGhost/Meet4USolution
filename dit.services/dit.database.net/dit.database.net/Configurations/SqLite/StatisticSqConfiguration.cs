@@ -13,9 +13,10 @@ public class StatisticSqConfiguration : IEntityTypeConfiguration<Statistic>
 {
     public void Configure(EntityTypeBuilder<Statistic> builder)
     {
+        const string tableName = "statistics";
         builder.HasKey(e => e.Id).HasName("PRIMARY");
 
-        builder.ToTable("statistics");
+        builder.ToTable(tableName);
 
         builder.HasIndex(e => e.Browser, "browser");
 

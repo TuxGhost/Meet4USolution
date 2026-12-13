@@ -12,11 +12,12 @@ public class UserSqConfiguration : IEntityTypeConfiguration<User>
 {
     public void Configure(Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<User> builder)
     {
+        const string tableName = "user";
         builder.HasKey(e => e.Id).HasName("PRIMARY");
 
-        builder.ToTable("user");
+        builder.ToTable(tableName);
 
-        builder.HasIndex(e => e.Email, "email").IsUnique();
+        builder.HasIndex(e => e.Email, $"{tableName}-email").IsUnique();
 
         builder.HasIndex(e => e.Status, "status");
 

@@ -43,10 +43,22 @@ if (connectionString != null)
     else
     {
         builder.Services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlite(connectionString));
+            options.UseSqlite(connectionString, o=>
+            {
+                o.MigrationsAssembly("dit.db.sq.migration");
+            }));
+#if NET10_0_OR_GREATER
+        builder.Services.AddDbContext<AppDbContext>(o =>
+        {
+            o.UseSqlite(connectionString, o =>
+            {
+                o.MigrationsAssembly("dit.db.sq.migration");
+            });
+        });
+#endif
     }
 #else
-    Console.WriteLine("Current migration not supported");
+        Console.WriteLine("Current migration not supported");
 #endif
 }
 if(connectionStringDIT != null)
@@ -60,7 +72,10 @@ if(connectionStringDIT != null)
     else
     {
         builder.Services.AddDbContext<DitDbContext>(options =>
-            options.UseSqlite(connectionStringDIT));
+            options.UseSqlite(connectionStringDIT, o =>
+            {
+                o.MigrationsAssembly("dit.db.sq.migration");
+            }));
     }
 #endif
 }
@@ -109,12 +124,27 @@ app.MapRazorPages();
 #endif
 //app.MapRazorComponents().AddInteractiveServerRenderMode();
 
-#if NET8_0 || NET10_0
 using (var scope = app.Services.CreateScope())
 {
-
-    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    //db.Database.Migrate();
-}
+#if NET8_0 || NET10_0    
+        if (connectionString!= null && connectionString.Contains("Source"))
+        {
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            //db.Database.Migrate();
+#if NET10_0_OR_GREATER
+            var appDb = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            foreach (var m in appDb.Database.GetPendingMigrations())
+                Console.WriteLine(m);
+            appDb.Database.Migrate();
+#endif 
+        }        
+        if (connectionStringDIT != null && connectionStringDIT.Contains("Source"))
+        {
+            var ditDb = scope.ServiceProvider.GetRequiredService<DitDbContext>();
+            foreach (var m in ditDb.Database.GetPendingMigrations())
+                Console.WriteLine(m);
+            ditDb.Database.Migrate();
+        }
 #endif
+}
 app.Run();

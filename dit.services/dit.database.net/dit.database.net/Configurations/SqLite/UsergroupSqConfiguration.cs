@@ -13,11 +13,12 @@ public class UsergroupSqConfiguration : IEntityTypeConfiguration<Usergroup>
 {
     public void Configure(EntityTypeBuilder<Usergroup> builder)
     {
+        const string tableName = "usergroup";
         builder.HasKey(e => e.Id).HasName("PRIMARY");
 
-        builder.ToTable("usergroup");
+        builder.ToTable(tableName);
 
-        builder.HasIndex(e => e.System, "system");
+        builder.HasIndex(e => e.System, $"{tableName}_system");
 
         builder.Property(e => e.Id)
             //.HasColumnType("int(11)")
