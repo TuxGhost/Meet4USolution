@@ -126,4 +126,14 @@ public class AdminController : Controller
     {
         return View();
     }
+    public async Task<IEnumerable<string>> TableNames()
+    {
+        List<string> Results = new();
+        var et =  context.Model.GetEntityTypes();
+        foreach (var item in context.Model.GetEntityTypes())
+        {
+            Results.Add(item.Name);
+        }
+        return Results;
+    }
 }

@@ -1,0 +1,58 @@
+﻿@model TablesModel
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+<section>
+<h1>DIT Tabellen</h1>
+<div>
+    @if(Model != null)
+    {
+        @if (Model.TableNames != null)
+        {
+            <div>
+            @foreach (var item in Model.TableNames)
+            {
+                <div onclick="onTableClick(this)">
+                <p onclick="onTextClick(this)">@item</p>
+                </div>
+            }
+            </div>
+        }
+    }        
+</div>
+</section>
+@{
+<script lang="javascript">
+    let prevSelection = null;
+    const onTableClick = function(e)  {
+        console.log(e);
+    };
+    const onTextClick = function(e) {
+        console.log(e);
+        ChgSelection(e);
+    };
+    const ChgSelection = function(e){
+        if(prevSelection != null){
+            prevSelection.setAttribute("style","");
+        }
+        e.setAttribute("style","color: red;");
+        prevSelection = e;
+        if(e.tagName = "p"){
+            GetTableData(e.textContent);
+        }
+        //GetTableData("test");
+    };
+    const GetTableData = async function(key){      
+        var data = await fetch(`/dit/tabledetail?tableName=${key}`).then(response => {
+            if(!response.ok){
+                console.log("error loading");
+            }
+            return response.json();
+        }).then(data => {
+            console.log(data);
+        }).catch(e =>  {
+            console.log("error");
+        });
+    }
+</script>
+}
