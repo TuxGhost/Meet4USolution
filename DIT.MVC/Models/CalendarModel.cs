@@ -7,6 +7,7 @@ public class CalendarModel
         public string Name { get; set; } = "";
         public  DateTime Datum {  get; set; }  
         public string Content { get; set; } = "";
+        public List<string> Attributes { get; set; } = new();
     }
     public DateTime Datum = DateTime.Now;
     public DateTime FirstDayDate = DateTime.Today.AddDays(-(int)DateTime.Today.DayOfWeek);
