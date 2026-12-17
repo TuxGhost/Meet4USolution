@@ -1,8 +1,8 @@
 ﻿@using Microsoft.AspNetCore.Identity
 @using DIT.MVC.Areas.Identity.Data
 
-@inject SignInManager<DITUser> SignInManager
-@inject UserManager<DITUser> UserManager
+@inject SignInManager<User> SignInManager
+@inject UserManager<User> UserManager
 
 <ul class="navbar-nav navbar-dark">
 @if (SignInManager.IsSignedIn(User))

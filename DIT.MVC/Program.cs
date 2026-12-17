@@ -6,6 +6,7 @@ using dit.database.net;
 using dit.services;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using DIT.MVC.Services;
+using dit.database.net.Entitities;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -48,7 +49,7 @@ if (connectionString != null)
                 o.MigrationsAssembly("dit.db.sq.migration");
             }));
 #if NET10_0_OR_GREATER
-        builder.Services.AddDbContext<AppDbContext>(o =>
+        builder.Services.AddDbContext<AppDbContext<User>>(o =>
         {
             o.UseSqlite(connectionString, o =>
             {
@@ -58,7 +59,14 @@ if (connectionString != null)
 #endif
     }
 #else
-        Console.WriteLine("Current migration not supported");
+    //Console.WriteLine("Current migration not supported");
+    builder.Services.AddDbContext<AppDbContext<User>>(options =>
+    {
+        options.UseSqlite(connectionString, o =>
+        {
+            o.MigrationsAssembly("dit.db.sq.migration");
+        });
+    });
 #endif
 }
 if(connectionStringDIT != null)
@@ -78,9 +86,19 @@ if(connectionStringDIT != null)
             }));
     }
 #endif
+#if NET11_0_OR_GREATER
+        builder.Services.AddDbContext<DitDbContext>(options =>
+            options.UseSqlite(connectionStringDIT, o =>
+            {
+                o.MigrationsAssembly("dit.db.sq.migration");
+            }));
+#endif
 }
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 #if NET8_0 || NET10_0
+builder.Services.AddTransient<IClubService, Club>();
+#endif
+#if NET11_0_OR_GREATER
 builder.Services.AddTransient<IClubService, Club>();
 #endif
 builder.Services.AddRazorComponents();
@@ -89,6 +107,12 @@ builder.Services.AddRazorComponents();
 builder.Services.AddDefaultIdentity<DITUser>(options => options.SignIn.RequireConfirmedAccount = true)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
+#endif
+#if NET11_0_OR_GREATER
+builder.Services.AddDefaultIdentity<User>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddRoles<IdentityRole<uint>>()        
+    .AddEntityFrameworkStores<AppDbContext<User>>();
+    //.AddDefaultTokenProviders();
 #endif
 
 // Add services to the container.
@@ -122,21 +146,24 @@ app.MapControllerRoute(
 #if NET8_0 || NET10_0
 app.MapRazorPages();
 #endif
+#if NET11_0_OR_GREATER
+app.MapRazorPages();
+#endif
 //app.MapRazorComponents().AddInteractiveServerRenderMode();
 
 using (var scope = app.Services.CreateScope())
 {
-#if NET8_0 || NET10_0    
+#if NET8_0 || NET10_0
         if (connectionString!= null && connectionString.Contains("Source"))
         {
             var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
             //db.Database.Migrate();
 #if NET10_0_OR_GREATER
-            var appDb = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            var appDb = scope.ServiceProvider.GetRequiredService<AppDbContext<User>>();
             foreach (var m in appDb.Database.GetPendingMigrations())
                 Console.WriteLine(m);
             appDb.Database.Migrate();
-#endif 
+#endif
         }        
         if (connectionStringDIT != null && connectionStringDIT.Contains("Source"))
         {

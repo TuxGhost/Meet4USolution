@@ -31,7 +31,8 @@ module.exports = {
                 { from: 'datatables.net-bs5/css/dataTables.bootstrap5.min.css', to: 'vendor/datatables', context: 'node_modules' },
                 { from: 'datatables.net-select/js/dataTables.select.min.js', to: 'vendor/datatables', context: 'node_modules' },
                 { from: 'datatables.net-select-bs5/js/select.bootstrap5.min.js', to: 'vendor/datatables', context: 'node_modules' },
-                { from: 'datatables.net-select-bs5/css/select.bootstrap5.min.css', to: 'vendor/datatables', context: 'node_modules' }
+                { from: 'datatables.net-select-bs5/css/select.bootstrap5.min.css', to: 'vendor/datatables', context: 'node_modules' },
+                { from: 'src/css/site.css', to: 'site.css', to: 'src' },                
             ]
         })           
     ]    

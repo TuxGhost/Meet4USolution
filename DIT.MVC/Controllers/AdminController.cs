@@ -1,4 +1,5 @@
 ﻿using dit.database.net.Entitities;
+using dit.database.net;
 using DIT.MVC.Areas.Identity.Models;
 using DIT.MVC.Data;
 using Microsoft.AspNetCore.Authorization;
@@ -12,13 +13,20 @@ namespace DIT.MVC.Controllers;
 /// </summary>
 [Authorize]
 public class AdminController : Controller
-{    
+{
+#if NET8_0 || NET10_0
     private readonly ApplicationDbContext context;
+#endif
+#if NET11_0_OR_GREATER
+    private readonly AppDbContext<User> context;
+#endif
     private IdentityUserModel userModel = new IdentityUserModel();
+#if NET8_0 || NET10_0
     public AdminController(ApplicationDbContext context)
     {
         this.context = context;
     }
+#endif
     public async Task<IActionResult> Index()
     {
         var users = await context.Users.ToListAsync();
@@ -32,11 +40,13 @@ public class AdminController : Controller
             return Problem();
         }
         userModel.User = user!;
-        userModel.AvailableRoles = await context.Roles.ToListAsync();   
+#if NET8_0 || NET10_0
+        userModel.AvailableRoles = await context.Roles.ToListAsync();
         userModel.UserRoles = await context.UserRoles
             .Where(ur => ur.UserId == id)
             .Join(context.Roles, ur => ur.RoleId, r => r.Id, (ur, r) => r.Name)
             .ToListAsync();
+#endif
         return View(userModel);
     }
     public async Task<IActionResult> RemoveAccount(string id)
@@ -56,9 +66,11 @@ public class AdminController : Controller
     [HttpPost]
     public async Task<IActionResult> AddRole(string rolename)
     {
+#if NET8_0 || NET10_0
         _ = context.Roles.Add( new Microsoft.AspNetCore.Identity.IdentityRole { Name = rolename });
         _ = await context.SaveChangesAsync();
         var roles = await context.Roles.ToListAsync();
+#endif
         return View(nameof(Roles));
     }
     /// <summary>
@@ -86,13 +98,17 @@ public class AdminController : Controller
             RoleId = roleId,
             UserId = userId
         };
+#if NET8_0 || NET10_0
         context.UserRoles.Add(nw);
+#endif
         _ = await context.SaveChangesAsync();
+
         return Redirect($"/admin/account/{userId}");
     }
     [HttpPost]
     public async Task<IActionResult> RemoveUserRole(string userId, string roleName)
     {
+#if NET8_0 || NET10_0
         var userRolesToRemove = await context.UserRoles
             .Join(context.Roles,
                   userRole => userRole.RoleId,
@@ -106,12 +122,14 @@ public class AdminController : Controller
             context.UserRoles.Remove(userRolesToRemove);
             await context.SaveChangesAsync();
         }
+#endif
         return Redirect($"/admin/account/{userId}");
 
     }
     [HttpPost]
     public async Task<IActionResult> ConfirmEmail(string id)
     {
+#if NET8_0 || NET10_0
         var userRole= await context.Users.Where(r => r.Id == id).FirstOrDefaultAsync();
         if(userRole != null)
         {
@@ -120,6 +138,7 @@ public class AdminController : Controller
             context.Users.Update(userRole);
             await context.SaveChangesAsync();
         }
+#endif
         return Redirect($"/admin/account/{id}");            
     }
     public async Task<IActionResult> System()

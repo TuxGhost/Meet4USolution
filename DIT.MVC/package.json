@@ -10,10 +10,10 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "bootstrap": "^5.3.8",
-    "copy-webpack-plugin": "^12.0.2",
+    "bootstrap": "5.3.9",
+    "copy-webpack-plugin": "^14.0.0",
     "css-loader": "^6.9.0",
-    "eslint": "^8.54.0",
+    "eslint": "^10.17.0",
     "style-loader": "^3.3.4",
     "webpack": "5.108.4",
     "webpack-cli": "7.2.1"

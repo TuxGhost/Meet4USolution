@@ -11,13 +11,13 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 namespace dit.database.net;
 #if NET10_0_OR_GREATER
 
-public class AppDbContext : IdentityDbContext<User,IdentityRole<uint>,uint>
+public class AppDbContext<User> : IdentityDbContext<User,IdentityRole<uint>,uint> where User : IdentityUser<uint>
 { 
-    public AppDbContext(DbContextOptions<AppDbContext> options)
+    public AppDbContext(DbContextOptions<AppDbContext<User>> options)
         : base(options)
     {
     }
-
+    
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -25,8 +25,8 @@ public class AppDbContext : IdentityDbContext<User,IdentityRole<uint>,uint>
         // For example, you can rename the ASP.NET Identity table names and more.
         // Add your customizations after calling base.OnModelCreating(builder);
         IEntityTypeConfiguration<User>? cfUser;
-        cfUser = new UserSqConfiguration();
-        builder.ApplyConfiguration(cfUser);
+        //cfUser = new UserSqConfiguration();
+        //builder.ApplyConfiguration(cfUser);
     }
 }
 
